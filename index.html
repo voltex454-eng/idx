@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING OFC1 - GET KEY</title>
+
+<style>
+:root { 
+  --cyan: #00eaff; 
+  --bg1: #000428; 
+  --bg2: #004e92; 
+}
+body {
+  margin: 0; 
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: cyan; 
+  text-align: center; 
+  padding: 18px;
+}
+.box { 
+  max-width: 380px; 
+  margin: 42px auto; 
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.05); 
+  border: 2px solid var(--cyan);
+  border-radius: 16px; 
+  box-shadow: 0 0 26px rgba(0, 234, 255, 0.12);
+}
+.logo { 
+  width: 110px; 
+  height: 110px; 
+  margin: 0 auto 14px; 
+  border-radius: 50%;
+  overflow: hidden; 
+  border: 3px solid var(--cyan); 
+  box-shadow: 0 0 14px var(--cyan);
+}
+.logo img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+}
+h2 { 
+  margin: 8px 0 4px; 
+  color: var(--cyan); 
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.15);
+}
+.small { 
+  margin: 6px 0 0; 
+  color: #bff; 
+  font-size: 14px; 
+  opacity: 0.95; 
+}
+.server-row { 
+  display: flex; 
+  gap: 10px; 
+  align-items: center; 
+  justify-content: center; 
+  margin-top: 14px; 
+}
+.server-display {
+  background: rgba(0, 0, 0, 0.35); 
+  padding: 8px 12px; 
+  border-radius: 10px;
+  font-weight: 700; 
+  color: #bff; 
+  cursor: pointer; 
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.06);
+}
+.btn {
+  background: linear-gradient(135deg, var(--cyan), #00ff9d); 
+  padding: 12px 18px;
+  font-size: 17px; 
+  font-weight: 700; 
+  border-radius: 12px; 
+  border: none; 
+  color: #002;
+  width: 92%; 
+  margin-top: 18px; 
+  cursor: pointer; 
+  box-shadow: 0 6px 18px rgba(0, 234, 255, 0.12);
+}
+#verifyBox { 
+  display: none; 
+  margin-top: 18px; 
+}
+#timer { 
+  font-size: 26px; 
+  color: #00ff8f; 
+  font-weight: 800; 
+  margin-top: 6px; 
+}
+.copy-card { 
+  background: #0b0b0b; 
+  padding: 24px; 
+  border-radius: 16px; 
+  max-width: 420px; 
+  margin: 24px auto; 
+  box-shadow: 0 0 30px rgba(0, 234, 255, 0.08); 
+  display: none; 
+}
+#codeBox { 
+  font-size: 20px; 
+  font-weight: 800; 
+  color: #00ff9d; 
+  background: #121212; 
+  padding: 12px; 
+  border-radius: 10px; 
+  border: 1px solid rgba(0, 234, 255, 0.15); 
+  margin-top: 12px; 
+}
+.copyBtn { 
+  background: var(--cyan); 
+  border: none; 
+  padding: 10px 16px; 
+  margin-top: 14px; 
+  border-radius: 10px; 
+  font-weight: 700; 
+  cursor: pointer; 
+}
+#timer2 { 
+  font-size: 18px; 
+  margin-top: 10px; 
+  font-weight: 800; 
+  color: #bff; 
+}
+#expired { 
+  display: none; 
+  color: #ff6666; 
+  font-weight: 800; 
+  margin-top: 8px; 
+}
+.modal-backdrop { 
+  position: fixed; 
+  inset: 0; 
+  display: none; 
+  align-items: flex-end; 
+  justify-content: center; 
+  z-index: 999; 
+  background: rgba(0, 0, 0, 0.45); 
+}
+.modal { 
+  width: 100%; 
+  max-width: 480px; 
+  background: #1b1b1b; 
+  border-radius: 14px 14px 0 0; 
+  padding: 12px 14px; 
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.6); 
+  color: #e8f; 
+}
+.handle { 
+  width: 48px; 
+  height: 6px; 
+  background: rgba(255, 255, 255, 0.12); 
+  margin: 6px auto 10px; 
+  border-radius: 6px; 
+}
+.option { 
+  display: flex; 
+  align-items: center; 
+  gap: 14px; 
+  padding: 12px; 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03); 
+  cursor: pointer; 
+}
+.opt-label { 
+  flex: 1; 
+  text-align: left; 
+  font-weight: 700; 
+  color: #fff; 
+}
+.radio { 
+  width: 22px; 
+  height: 22px; 
+  border-radius: 50%; 
+  border: 2px solid rgba(255, 255, 255, 0.12); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+.radio .dot { 
+  width: 10px; 
+  height: 10px; 
+  border-radius: 50%; 
+  background: transparent; 
+}
+.option.selected { 
+  background: linear-gradient(180deg, rgba(0, 234, 255, 0.03), rgba(0, 234, 255, 0.01)); 
+}
+.option.selected .radio { 
+  border-color: var(--cyan); 
+}
+.option.selected .dot { 
+  background: var(--cyan); 
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="verifyPage">
+  <div class="logo"><img src="https://i.ibb.co/HDWWQ0rR/IMG-20251121-010346-161.jpg" alt="logo"></div>
+  <h2>KING OFC1 – SITE</h2>
+  <p class="small">Generate Panel Access Key</p>
+  <div class="server-row">
+    <div id="selectedRegionDisplay" class="server-display">Server 1 (Fast)</div>
+  </div>
+  <button id="getKeyBtn" class="btn">GET KEY</button>
+  <div id="verifyBox">
+    <h3>🔐 VERIFYING…</h3>
+    <p class="small">Redirecting to servers...</p>
+    <div id="timer">Please Wait</div>
+  </div>
+</div>
+
+<div class="copy-card" id="copyCard">
+  <div class="logo"><img src="https://i.ibb.co/HDWWQ0rR/IMG-20251121-010346-161.jpg" alt=""></div>
+  <h2>KING OFC1 – KEY</h2>
+  <p>Verification Successful!</p>
+  <div id="codeBox">KINGOFCONE-24-9yr0L</div>
+  <button id="copyBtn" class="copyBtn">COPY KEY</button>
+  <div id="timer2"></div>
+  <div id="expired">KEY EXPIRED!</div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="handle"></div>
+    <div id="opt1" class="option selected"><div class="opt-label">Server 1 (Fast)</div><div class="radio"><div class="dot"></div></div></div>
+    <div id="opt2" class="option"><div class="opt-label">Server 2 (Balanced)</div><div class="radio"><div class="dot"></div></div></div>
+    <div id="opt3" class="option"><div class="opt-label">Server 3 (Stable)</div><div class="radio"><div class="dot"></div></div></div>
+  </div>
+</div>
+
+<script>
+// API KEYS
+const API = {
+  yor:  "2219cf870bf62ab8c35b17ce9f06a182d460eba6",
+  j2e:  "0300686d8a68e7dcda916466ad618d18922a7159",
+  earn: "fce3ba9bbc77b120cc75eb0a5a802bb2cfd054c0"
+};
+
+// SHORTENER ORDER
+const SERVERS = {
+  1: { name:"Server 1 (Fast)",     chain:["just2earn","earnlinks"] },
+  2: { name:"Server 2 (Balanced)", chain:["just2earn","yorurl"] },
+  3: { name:"Server 3 (Stable)",   chain:["just2earn","earnlinks"] }
+};
+
+// Domains
+const domain = {
+  yorurl:    "https://yorurl.com/api?api=" + API.yor + "&url=",
+  just2earn: "https://just2earn.com/api?api=" + API.j2e + "&url=",
+  earnlinks: "https://caslinks.com/api?api=" + API.earn + "&url="
+};
+
+let selectedRegion = 1;
+
+// Server Select Modal Logic
+document.getElementById("selectedRegionDisplay").onclick = () => {
+  document.getElementById("modalBackdrop").style.display = "flex";
+};
+
+document.getElementById("modalBackdrop").onclick = (e) => {
+  if (e.target.id == "modalBackdrop") e.target.style.display = "none";
+};
+
+["opt1", "opt2", "opt3"].forEach((id, i) => {
+  document.getElementById(id).onclick = () => {
+    selectedRegion = i + 1;
+    document.getElementById("selectedRegionDisplay").innerText = SERVERS[selectedRegion].name;
+    document.getElementById("modalBackdrop").style.display = "none";
+  }
+});
+
+// Click karte hi direct generate start hoga (No 30s Wait)
+document.getElementById("getKeyBtn").onclick = () => {
+  document.getElementById("verifyBox").style.display = "block";
+  document.getElementById("getKeyBtn").style.display = "none"; 
+  startShortening(); 
+};
+
+// MULTI-SHORTENER ENGINE
+async function startShortening() {
+  // Yahan tumhara link update ho gaya hai
+  let mainURL = "https://bagi098uigu.netlify.app/?verified=1&uid=" +
+                (Date.now() + Math.floor(Math.random() * 99999));
+
+  let chain = SERVERS[selectedRegion].chain;
+  let current = mainURL;
+
+  for (let step of chain) {
+      let apiURL = domain[step] + encodeURIComponent(current);
+
+      try {
+          let res = await fetch(apiURL);
+          let data = await res.json();
+
+          if (data.shortenedUrl) {
+              current = data.shortenedUrl; 
+          } else {
+              alert("API ERROR on: " + step);
+              return;
+          }
+      } catch (error) {
+          alert("Network ERROR on: " + step);
+          return;
+      }
+  }
+
+  localStorage.setItem("gxp_verified", "yes");
+  window.location.href = current;
+}
+
+
+// Page Protection
+(function() {
+  let p = new URLSearchParams(window.location.search);
+  let v = p.get("verified");
+  let check = localStorage.getItem("gxp_verified");
+  let savedEnd = localStorage.getItem("gxp_end");
+
+  // Yahan bhi tumhara link update ho gaya hai
+  if (savedEnd && check !== "yes") {
+      localStorage.removeItem("gxp_end");
+      window.location.href = "https://bagi098uigu.netlify.app";
+      return;
+  }
+
+  // Yahan bhi tumhara link update ho gaya hai
+  if (v && check !== "yes") {
+      window.location.href = "https://bagi098uigu.netlify.app";
+      return;
+  }
+
+  if (v && check === "yes") {
+      document.getElementById("verifyPage").style.display = "none";
+      document.getElementById("copyCard").style.display = "block";
+      start2Timer();
+  }
+})();
+
+// Copy Key
+document.getElementById("copyBtn").onclick = () => {
+  navigator.clipboard.writeText(
+      document.getElementById("codeBox").innerText
+  );
+};
+
+// 24 Hours Timer Logic
+function start2Timer() {
+  let end = localStorage.getItem("gxp_end");
+  if (!end) {
+    // 86400000 milliseconds = 24 hours
+    end = Date.now() + 86400000; 
+    localStorage.setItem("gxp_end", end);
+  }
+
+  let t2 = document.getElementById("timer2");
+  let iv = setInterval(() => {
+    let diff = end - Date.now();
+    if (diff <= 0) {
+      clearInterval(iv);
+      t2.innerText = "00:00:00";
+      document.getElementById("copyBtn").style.display = "none";
+      document.getElementById("expired").style.display = "block";
+      localStorage.removeItem("gxp_end");
+      localStorage.removeItem("gxp_verified");
+      // Expire hone par tumhare link par redirect
+      setTimeout(() => location.href = "https://bagi098uigu.netlify.app", 1000);
+      return;
+    }
+    let h = Math.floor(diff / 3600000);
+    let m = Math.floor((diff % 3600000) / 60000);
+    let s = Math.floor((diff % 60000) / 1000);
+    t2.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }, 1000);
+}
+</script>
+</body>
+</html>
